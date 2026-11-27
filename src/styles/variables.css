@@ -1,0 +1,50 @@
+:root {
+  /* ===== Colors (from Figma) ===== */
+  --color-bg-frame: #120D20;
+  --color-surface: #FEFFF1;
+  --color-line: #6F88FC;
+  --color-theme-main-element: #A163F7;
+  --color-highlight: #45E3FF;
+
+  --color-text: #1A1A1A;          /* text on cream surfaces */
+  --color-text-inverse: #F3E8FF;  /* text on the dark background */
+  --color-error: #E5484D;
+
+  /* ===== Animated background ===== */
+  --color-haze-base: #1A0B3D;
+  --color-haze-1: #3A1690;
+  --color-haze-2: #6A24C4;
+  --color-haze-3: #A21CB5;
+  --color-streak: color-mix(in srgb, var(--color-line) 35%, transparent);
+
+  --bg-speed: 14s;
+  --bg-blur: 60px;
+
+  /* ===== Layout frame ===== */
+  --frame-top: 41px;
+  --frame-side: clamp(17px, 2vw, 32px);
+  --frame-bottom: 41px;
+  --app-max-width: 480px;          /* phone-width app, centered on desktop */
+
+  /* ===== Typography ===== */
+  --font-main: "Fredoka", system-ui, sans-serif;
+  --font-main-bold: "Fredoka One", system-ui, sans-serif;
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-md: 1rem;       /* 16px */
+  --font-size-lg: 1.375rem;   /* 22px */
+  --font-size-xl: 1.75rem;    /* 28px */
+
+  /* ===== Spacing ===== */
+  --space-xs: 0.25rem;  /* 4px */
+  --space-sm: 0.5rem;   /* 8px */
+  --space-md: 1rem;     /* 16px */
+  --space-lg: 1.5rem;   /* 24px */
+  --space-xl: 2rem;     /* 32px */
+
+  /* ===== Shapes and effects ===== */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --border-accent: 2px solid var(--color-highlight);
+  --transition-fast: 150ms ease;
+}

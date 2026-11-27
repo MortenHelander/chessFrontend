@@ -1,0 +1,7 @@
+.landing-page-container{
+    display: grid;
+    flex-direction: column;
+    align-items: center;
+    gap: 2em;
+    
+}

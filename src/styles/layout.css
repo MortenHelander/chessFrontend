@@ -1,0 +1,38 @@
+.layout {
+  min-height: 100dvh;
+  max-width: var(--app-max-width);
+  margin: 0 auto;
+  background: var(--color-bg-frame);
+  padding: 0 var(--frame-side) var(--frame-bottom);
+  display: grid;
+  grid-template-rows: var(--frame-top) 1fr;
+}
+
+.layout-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  height: 31px;
+  width: auto;
+}
+
+.layout-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.layout-main {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: var(--space-lg) var(--space-md);
+}
+
+@media (min-width: 768px) {
+  .layout {
+    --app-max-width: 720px;
+  }
+}
