@@ -1,3 +1,9 @@
+/* ==========================================================
+   Chaoss animated background: "Haunted board"
+   Drifting purple haze with a faint chessboard pattern
+   that slowly pans diagonally and fades out at the edges.
+   ========================================================== */
+
 .animated-bg {
   position: absolute;
   inset: 0;
@@ -7,102 +13,105 @@
   background: var(--color-haze-base);
 }
 
+.animated-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--color-bg-frame) 45%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg-frame) 20%, transparent) 100%
+  );
+}
+
 /* ===== Blobs ===== */
 .animated-bg__blob {
   position: absolute;
-  border-radius: 50%;
+  border-radius: 100%;
   filter: blur(var(--bg-blur));
+  mix-blend-mode: screen;
   will-change: transform;
 }
 
 .animated-bg__blob--1 {
-  width: 70%;
+  width: 60%;
   aspect-ratio: 1;
-  top: -15%;
-  left: -25%;
-  background: var(--color-haze-1);
+  top: -25%;
+  left: -15%;
+  background: var(--color-haze-2);
   animation: chaoss-drift-1 var(--bg-speed) ease-in-out infinite alternate;
 }
 
 .animated-bg__blob--2 {
-  width: 80%;
+  width: 50%;
   aspect-ratio: 1;
   bottom: -25%;
-  left: -15%;
+  right: -15%;
   background: var(--color-haze-3);
-  opacity: 0.85;
-  animation: chaoss-drift-2 calc(var(--bg-speed) * 1.3) ease-in-out infinite alternate;
+  animation: chaoss-drift-2 calc(var(--bg-speed) * 1.25) ease-in-out infinite alternate;
 }
 
 .animated-bg__blob--3 {
-  width: 60%;
+  width: 50%;
   aspect-ratio: 1;
-  top: 30%;
-  right: -25%;
-  background: var(--color-haze-2);
-  animation: chaoss-drift-3 calc(var(--bg-speed) * 0.9) ease-in-out infinite alternate;
+  top: 40%;
+  left: 10%;
+  background: var(--color-haze-1);
+  opacity: 0.8;
+  animation: chaoss-drift-3 calc(var(--bg-speed) * 0.85) ease-in-out infinite alternate;
 }
 
-/* ===== Light streaks ===== */
-.animated-bg__streak {
+/* ===== Haunted chessboard ===== */
+.animated-bg__board {
   position: absolute;
-  width: 170%;
-  height: 25%;
-  border-radius: 50%;
-  border-top: 1.5px solid var(--color-streak);
-  filter: blur(1px);
+  /* Bigger than the stage by one tile, so the edges never show while it pans */
+  inset: calc(var(--bg-tile) * -1.5);
+  background:
+    repeating-conic-gradient(var(--color-board-ghost) 0 25%, transparent 0 50%)
+    0 0 / var(--bg-tile) var(--bg-tile);
+  /* Fade out toward the edges */
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 15%, #000 75%);
+  mask-image: radial-gradient(ellipse at center, transparent 15%, #000 75%);
   will-change: transform;
-}
-
-.animated-bg__streak--1 {
-  top: 20%;
-  left: -40%;
-  transform: rotate(-18deg);
-  animation: chaoss-sweep-1 calc(var(--bg-speed) * 1.6) ease-in-out infinite alternate;
-}
-
-.animated-bg__streak--2 {
-  top: 70%;
-  left: -20%;
-  transform: rotate(-30deg);
-  opacity: 0.7;
-  animation: chaoss-sweep-2 calc(var(--bg-speed) * 2) ease-in-out infinite alternate;
+  animation: chaoss-board-pan var(--bg-board-speed) linear infinite;
 }
 
 /* ===== Keyframes (transform only = smooth and cheap) ===== */
 @keyframes chaoss-drift-1 {
-  to { transform: translate(45%, 35%) scale(1.2); }
+  to { transform: translate(55%, 40%) scale(1.3); }
 }
 
 @keyframes chaoss-drift-2 {
-  to { transform: translate(30%, -40%) scale(0.9); }
+  to { transform: translate(-60%, -45%) scale(0.85); }
 }
 
 @keyframes chaoss-drift-3 {
-  to { transform: translate(-40%, 25%) scale(1.25); }
+  to { transform: translate(50%, -35%) scale(1.35); }
 }
 
-@keyframes chaoss-sweep-1 {
-  to { transform: rotate(-8deg) translate(8%, 6%); }
+/* Moving exactly one tile makes the loop seamless */
+@keyframes chaoss-board-pan {
+  to { transform: translate(var(--bg-tile), var(--bg-tile)); }
 }
 
-@keyframes chaoss-sweep-2 {
-  to { transform: rotate(-40deg) translate(-6%, -8%); }
-}
-
-/* Calmer version, add the class "animated-bg--calm" on the game screen */
+/* ===== Calm version: add the class "animated-bg--calm" on the game screen ===== */
 .animated-bg--calm {
   --bg-speed: 30s;
+  --bg-board-speed: 60s;
 }
 
 .animated-bg--calm .animated-bg__blob {
-  opacity: 0.6;
+  opacity: 0.55;
 }
 
-/* Respect users who have reduced motion turned on */
+.animated-bg--calm .animated-bg__board {
+  opacity: 0.5;
+}
+
+/* ===== Respect users who have reduced motion turned on ===== */
 @media (prefers-reduced-motion: reduce) {
   .animated-bg__blob,
-  .animated-bg__streak {
+  .animated-bg__board {
     animation: none;
   }
 }

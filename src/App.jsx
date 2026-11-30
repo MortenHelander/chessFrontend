@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import Layout from "./components/Layout";
-import Login from "./components/Login";
+import AuthPage from "./components/AuthPage";
 import LandingPage from "./components/LandingPage";
 
 function App() {
@@ -11,7 +11,8 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
         <Route path="/" element={<LandingPage />}/>
-        <Route path="/login" element={<Login />}/>
+        <Route path="/login" element={<AuthPage mode={"login"}/>}/>
+        <Route path="/register" element={<AuthPage mode={"register"}/>}/>
         </Route>
       </Routes>
 

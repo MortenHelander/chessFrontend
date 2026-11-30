@@ -1,0 +1,11 @@
+.auth-page-container {
+  margin-top: 15dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rem;
+}
+
+.auth-form{
+    justify-items: end;
+}

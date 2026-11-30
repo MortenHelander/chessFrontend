@@ -15,10 +15,12 @@
   --color-haze-1: #3A1690;
   --color-haze-2: #6A24C4;
   --color-haze-3: #A21CB5;
-  --color-streak: color-mix(in srgb, var(--color-line) 35%, transparent);
+  --color-board-ghost: color-mix(in srgb, var(--color-surface) 7%, transparent);
 
-  --bg-speed: 14s;
-  --bg-blur: 60px;
+  --bg-speed: 12s;          /* blob drift loop */
+  --bg-board-speed: 20s;    /* chessboard pan loop */
+  --bg-tile: 80px;          /* one tile = 2x2 squares, so each square is 40px */
+  --bg-blur: 55px;
 
   /* ===== Layout frame ===== */
   --frame-top: 41px;
@@ -28,7 +30,6 @@
 
   /* ===== Typography ===== */
   --font-main: "Fredoka", system-ui, sans-serif;
-  --font-main-bold: "Fredoka One", system-ui, sans-serif;
   --font-size-sm: 0.875rem;   /* 14px */
   --font-size-md: 1rem;       /* 16px */
   --font-size-lg: 1.375rem;   /* 22px */

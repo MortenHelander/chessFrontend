@@ -1,7 +1,8 @@
 import '../styles/layout.css'
 import '../styles/animated-background.css'
-import logo from '/images/logo.png'
+import logo from '/images/logo.svg'
 import { Outlet, Link } from 'react-router'
+import AnimatedBackground from './Animatedbackground'
 
 export default function Layout(){
 
@@ -11,6 +12,7 @@ export default function Layout(){
                 <img src={logo} className='logo'/>
             </header>
         <div className='layout-stage'>
+            <AnimatedBackground />
 
             <main className='layout-main'>
                 <Outlet />

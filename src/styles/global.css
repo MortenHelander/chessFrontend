@@ -50,3 +50,12 @@ h1, h2, h3, p {
   outline: var(--border-accent);
   outline-offset: 2px;
 }
+
+.glass-panel {
+  padding: var(--space-xl) var(--space-md);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-bg-frame) 45%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--color-surface) 12%, transparent);
+}
