@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import Layout from "./components/Layout";
-import AuthPage from "./components/AuthPage";
-import LandingPage from "./components/LandingPage";
+import AuthPage from "./pages/AuthPage";
+import LandingPage from "./pages/LandingPage";
 
 function App() {
   return (
