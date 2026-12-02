@@ -1,7 +1,8 @@
 import { NavLink } from "react-router";
-import FormField from "../components/FormField";
+import LoginForm from "../components/LoginForm";
+import RegisterForm from "../components/RegisterForm";
 
-export default function AuthPage({ mode }) {
+export default function AuthPage({ mode, setLoggedIn}) {
   const isRegister = mode === "register";
 
   return (
@@ -9,8 +10,7 @@ export default function AuthPage({ mode }) {
         <NavLink to={'/register'}>Register</NavLink>
         <NavLink to={'/login'}>Login</NavLink>
       <div className="auth-form">
-        <form> 
-        </form>
+        {isRegister ? <RegisterForm setLoggedIn={setLoggedIn}/> : <LoginForm setLoggedIn={setLoggedIn}/>}
       </div>
     </div>
   );
