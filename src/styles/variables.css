@@ -23,7 +23,7 @@
   --bg-blur: 55px;
 
   /* ===== Layout frame ===== */
-  --frame-top: 41px;
+  --frame-top: 48px;
   --frame-side: clamp(17px, 2vw, 32px);
   --frame-bottom: 41px;
   --app-max-width: 480px;          /* phone-width app, centered on desktop */

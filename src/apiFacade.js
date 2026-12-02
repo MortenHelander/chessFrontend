@@ -62,13 +62,18 @@ const loggedIn = () => {
     return !!getToken(); 
 }
 
+const logout = () => {
+  getToken();
+  localStorage.removeItem(TOKEN_KEY);
+}
+
 const facade = {
   makeOptions,
   setToken,
   getToken,
   loggedIn,
   login,
-  //logout,
+  logout,
   fetchData,
 };
 

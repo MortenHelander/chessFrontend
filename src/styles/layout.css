@@ -6,6 +6,7 @@
   padding: 0 var(--frame-side) var(--frame-bottom);
   display: grid;
   grid-template-rows: var(--frame-top) 1fr;
+  position: relative;
 }
 
 .layout-header {
@@ -14,15 +15,53 @@
   align-items: center;
 }
 
-.burger-menu{
+.burger-menu-wrapper {
   justify-self: start;
+}
+
+.burger-button {
+  position: relative;
+  z-index: 2;
+}
+
+.burger-menu {
+  position: absolute;
+  top: var(--frame-top);
+  bottom: var(--frame-bottom);
+  left: var(--frame-side);
+  right: var(--frame-side);
+  padding: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  z-index: 10;
+  transform: translateX(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+.burger-menu.open{
+  transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.burger-menu a{
+  text-decoration: none;
+}
+
+.burger-menu a.active{
+  font-weight: bold;
 }
 
 .logo {
   justify-self: center;
-  height: 31px;
+  height: 35px;
   width: auto;
 }
 

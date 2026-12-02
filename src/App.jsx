@@ -8,16 +8,16 @@ import Frontpage from "./components/Frontpage";
 
 function App() {
   const [loggedIn, setLoggedIn] = useState(facade.loggedIn());
+  
   return (
     <>
       <BrowserRouter>
       
       <Routes>
         <Route element={<Layout loggedIn={loggedIn} setLoggedIn={setLoggedIn}/>}>
-        <Route path="/" element={<LandingPage />}/>
+        <Route path="/" element={loggedIn ? <Frontpage /> : <LandingPage />}/>
         <Route path="/login" element={<AuthPage mode={"login"} setLoggedIn={setLoggedIn}/>}/>
         <Route path="/register" element={<AuthPage mode={"register"} setLoggedIn={setLoggedIn}/>}/>
-        <Route path="/frontpage" element={<Frontpage />}/>
         </Route>
       </Routes>
 

@@ -16,7 +16,7 @@ export default function LoginForm({setLoggedIn}) {
     facade.login(loginCredentials)
     .then(() => {
       setLoggedIn(true);
-      navigate("/frontpage")
+      navigate("/")
   })
     .catch((err) => {
       if(err.status){
