@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:7070/api/v1";
+const BASE_URL = import.meta.env.VITE_API_URL;
 const LOGIN_ENDPOINT = "/auth/login";
 const TOKEN_KEY = "jwtToken";
 
