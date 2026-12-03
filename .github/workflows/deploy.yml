@@ -43,8 +43,8 @@ jobs:
           DO_DROPLET_IP: ${{ secrets.DO_DROPLET_IP }}
         run: |
           # Define SSH connection info
-          SSH_USER="jetty"
-          APP_NAME="chaoss_frontend"
+          SSH_USER="root"
+          APP_NAME="chaoss"
           REMOTE_PATH="/root/deployment/$APP_NAME/"
 
           # Sync build output to the Droplet using rsync
