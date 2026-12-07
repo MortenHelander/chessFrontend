@@ -1,24 +1,31 @@
 import { useState } from "react";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import Hamburger from 'hamburger-react';
+import { useAuth } from "../contexts/AuthProvider";
 
-export default function HamburgerMenu({loggedIn, handleLogout}){
+export default function HamburgerMenu(){
+    const { logout, loggedIn } = useAuth();
+    const navigate = useNavigate();
     const [open, setOpen] = useState(false);
     const menuClass = `burger-menu ${open ? "open" : ""}`;
 
-
     const closeMenu = () => setOpen(false);
+    
+    const handleLogout = ()=>{
+    
+        logout();
+        navigate("/");
+    }
 
     const closeMenuAndLogout = () => {
         closeMenu();
         handleLogout();
-    } 
+    }
 
     const menuLink = (path, linkName) => {
 
         return <NavLink to={path} onClick={closeMenu}>{linkName}</NavLink>
     }
-
 
     return (
         <div className="burger-menu-wrapper">

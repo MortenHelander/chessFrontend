@@ -1,9 +1,10 @@
 import FormField from "./FormField";
 import { useState } from "react";
-import facade from "../apiFacade";
 import { useNavigate } from "react-router";
+import { useAuth } from "../contexts/AuthProvider";
 
-export default function LoginForm({setLoggedIn}) {
+export default function LoginForm() {
+  const {login} = useAuth();
   const navigate = useNavigate();
   const init = {username: "", password: ""};
   const [loginCredentials, setLoginCredentials] = useState(init);
@@ -13,9 +14,8 @@ export default function LoginForm({setLoggedIn}) {
   const handleSubmit = (event) => {
     event.preventDefault();
     setError("");
-    facade.login(loginCredentials)
+    login(loginCredentials)
     .then(() => {
-      setLoggedIn(true);
       navigate("/")
   })
     .catch((err) => {
