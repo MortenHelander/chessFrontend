@@ -1,5 +1,5 @@
 .layout {
-  min-height: 100dvh;
+  height: 100dvh;
   max-width: var(--app-max-width);
   margin: 0 auto;
   background: var(--color-bg-frame);

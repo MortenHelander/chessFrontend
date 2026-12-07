@@ -2,7 +2,7 @@ import FormField from "./FormField";
 import { useState } from "react";
 import facade from "../apiFacade";
 
-export default function RegisterForm({setLoggedIn}) {
+export default function RegisterForm() {
   const init = {username: "", password: ""};
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -14,7 +14,6 @@ export default function RegisterForm({setLoggedIn}) {
     setError("");
     const credentials = {username, password};
     facade.login(credentials)
-    .then(() => setLoggedIn(true))
     .catch((err) => {
       if(err.status){
         err.fullError.then((e)=>setError(e.message))
