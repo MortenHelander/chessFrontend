@@ -21,6 +21,7 @@ function App() {
         <Route path="/register" element={<AuthPage mode={"register"} />}/>
 
         <Route element={<ProtectedRoute />}>
+        <Route path="/mayhem" element={<GameHubPage gamemode={"classic"} />}/>
         <Route path="/classic" element={<GameHubPage gamemode={"classic"} />}/>
         <Route path="/dailypuzzle" element={<GameHubPage gamemode={"dailypuzzle"} />}/>
         </Route>

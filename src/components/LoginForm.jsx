@@ -48,7 +48,7 @@ export default function LoginForm() {
         value={loginCredentials.password}
         onChange={onChange}
         />
-        {error && <p className="form-field-error">{error}</p>}
+        {error && <p className="form-field-errors">{error}</p>}
         <button type="submit">Login</button>
     </form>
   );

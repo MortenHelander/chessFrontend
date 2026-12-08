@@ -9,7 +9,12 @@ export default function AuthProvider({children}){
    const login = (credentials) => {
     return facade.login(credentials)
     .then(() => setLoggedIn(true));
-   } 
+   }
+   
+   const register = (form) => {
+      return facade.register(form)
+      .then(() => setLoggedIn(true));
+   }
 
    const logout = () => {
     facade.logout();
@@ -17,7 +22,7 @@ export default function AuthProvider({children}){
    }
 
    return (
-    <AuthContext.Provider value={{ loggedIn, login, logout}}>
+    <AuthContext.Provider value={{ loggedIn, login, logout, register}}>
         {children}
         </AuthContext.Provider>
    )

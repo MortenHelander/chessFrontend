@@ -1,5 +1,6 @@
 const BASE_URL = import.meta.env.VITE_API_URL;
 const LOGIN_ENDPOINT = "/auth/login";
+const REGISTER_ENDPOINT = "/auth/register";
 const TOKEN_KEY = "jwtToken";
 
 function handleHttpErrors(response) {
@@ -35,6 +36,14 @@ const login = (credentials) => {
     }
     setToken(jwt);
   })
+}
+
+const register = (form) => {
+  const options = makeOptions("POST", false, form);
+  return fetch(BASE_URL+REGISTER_ENDPOINT, options)
+  .then(handleHttpErrors)
+  .then(() => {
+    return login({username: form.username, password: form.password})})
 }
 
 const fetchData = () => {
@@ -74,6 +83,7 @@ const facade = {
   loggedIn,
   login,
   logout,
+  register,
   fetchData,
 };
 

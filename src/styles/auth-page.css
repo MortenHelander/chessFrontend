@@ -1,11 +1,186 @@
+/* ==========================================================
+   Auth page: Register / Login
+   Works for both LoginForm and RegisterForm
+   ========================================================== */
+
+/* ===== Page container (combined with .glass-panel) ===== */
 .auth-page-container {
-  margin-top: 15dvh;
+  width: 100%;
+  max-width: 24rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 6rem;
+  align-items: stretch;
+  gap: var(--space-md);
 }
 
-.auth-form{
-    justify-items: end;
+/* ===== Register / Login tabs ===== */
+.auth-tabs {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.auth-tabs a {
+  flex: 1;
+  max-width: 8rem;
+  padding: var(--space-xs) var(--space-md);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.auth-tabs a:hover:not(.active) {
+  transform: translateY(-2px);
+}
+
+/* NavLink adds the "active" class automatically on the current route */
+.auth-tabs a.active {
+  border-color: var(--color-highlight);
+  box-shadow: 0 0 12px
+    color-mix(in srgb, var(--color-highlight) 50%, transparent);
+}
+
+/* ===== The form card ===== */
+.auth-form form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-md) var(--space-md);
+  border: var(--border-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.auth-form form {
+  gap: var(--space-md);
+}
+
+/* ===== One field: label + input + errors ===== */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.form-field label {
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+
+.form-field input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid var(--color-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Focus: thicker purple underline instead of the global cyan outline */
+.form-field input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--color-theme-main-element);
+  box-shadow: 0 2px 0 0 var(--color-theme-main-element);
+}
+
+/* Red underline when the field has errors (no extra JSX needed) */
+.form-field:has(.form-field-errors) input {
+  border-bottom-color: var(--color-error);
+}
+
+/* Stop Chrome's yellow/blue autofill background */
+.form-field input:-webkit-autofill,
+.form-field input:-webkit-autofill:hover,
+.form-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text);
+  box-shadow: 0 0 0 1000px var(--color-surface) inset;
+  transition: background-color 9999s ease-out;
+}
+
+/* Error list under a field */
+.form-field-errors {
+  margin: var(--space-xs) 0 0;
+  margin-top: 4px;
+  line-height: 1.3;
+  padding-left: 1.1rem;
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+.form-field-errors li + li {
+  margin-top: 2px;
+}
+
+.form-field:has(.form-field-errors) label {
+  color: var(--color-error);
+}
+
+/* ===== Error for the whole form (server errors, wrong login) ===== */
+.form-error {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-error) 10%, transparent);
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+/* ===== Submit button ===== */
+.auth-form button[type="submit"] {
+  align-self: center;
+  min-width: 12rem;
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-xl);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-theme-main-element);
+  color: var(--color-surface);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  box-shadow: 0 0 14px
+    color-mix(in srgb, var(--color-theme-main-element) 45%, transparent);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.auth-form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px
+    color-mix(in srgb, var(--color-theme-main-element) 70%, transparent);
+}
+
+.auth-form button[type="submit"]:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.auth-form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== Register: first + last name side by side on wider screens ===== */
+@media (min-width: 480px) {
+  .auth-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
 }

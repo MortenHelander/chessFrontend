@@ -75,6 +75,19 @@
   z-index: 1;
   height: 100%;
   padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Login: sits near the top */
+.layout-main > .auth-page--login {
+  margin-block: var(--space-xl) auto;
+}
+
+/* Register: centered vertically when it fits, scrolls when it doesn't */
+.layout-main > .auth-page--register {
+  margin-block: auto;
 }
 
 @media (min-width: 768px) {
