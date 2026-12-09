@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { Link } from "react-router";
 import styles from '../styles/frontpage.module.css'
 import mayhem from '/images/mayhem-image.svg'
 import classic from '/images/classic-image.svg'
@@ -9,18 +9,18 @@ export default function Frontpage(){
     return(
         <div className={styles.frontpageContainer}>
             <div className={styles.gameModeList}>
-            <NavLink to="/mayhem" className={styles.gameModeCard}>
+            <Link to="/hub/mayhem" className={styles.gameModeCard}>
                 <img src={mayhem}></img>
                 <span className={`${styles.title} ${styles.mayhem}`}>MAYHEM</span>
-                </NavLink>
-            <NavLink to="/classic" className={styles.gameModeCard}>
+                </Link>
+            <Link to="/hub/classic" className={styles.gameModeCard}>
                 <img src={classic}></img>
                 <span className={`${styles.title} ${styles.classic}`}>CLASSIC</span>
-                </NavLink>
-            <NavLink to="dailypuzzle" className={styles.gameModeCard}>
+                </Link>
+            <Link to="/puzzles/daily" className={styles.gameModeCard}>
                 <img src={puzzle}></img>
                 <span className={`${styles.title} ${styles.puzzle}`}>DAILY PUZZLE</span>
-                </NavLink>
+                </Link>
             </div>
         </div>
     )
