@@ -1,0 +1,43 @@
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  align-self: center;
+  padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-xs);
+  border: var(--border-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-highlight) 40%, transparent);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* The arrow in a circle */
+.backButton span:first-child {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--color-text);
+  border-radius: 50%;
+  font-size: var(--font-size-md);
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.backButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-highlight) 65%, transparent);
+}
+
+/* Arrow nudges left on hover */
+.backButton:hover span:first-child {
+  transform: translateX(-2px);
+}
+
+.backButton:active {
+  transform: translateY(0) scale(0.98);
+}

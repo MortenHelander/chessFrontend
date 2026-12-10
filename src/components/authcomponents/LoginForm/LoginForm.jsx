@@ -21,7 +21,7 @@ export default function LoginForm() {
   })
     .catch((err) => {
       if(err.status){
-        err.fullError.then((e)=>setError(e.message))
+        err.fullError.then((e)=>setError(e.error))
       }else{
         setError("Could not reach the server")
       }

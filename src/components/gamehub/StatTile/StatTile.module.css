@@ -1,0 +1,28 @@
+/* ==========================================================
+   StatTile: one stat, label on top and a big number below
+   ========================================================== */
+
+.statTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-sm) var(--space-xs);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.statLabel {
+  color: color-mix(in srgb, var(--color-text) 65%, transparent);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.statValue {
+  color: var(--color-theme-main-element);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;   /* digits have equal width, so numbers line up */
+}

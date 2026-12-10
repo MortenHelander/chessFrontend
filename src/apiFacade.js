@@ -21,9 +21,22 @@ function getToken() {
   return localStorage.getItem(TOKEN_KEY);
 }
 
-/* Insert utility-methods from later steps 
-here (REMEMBER to uncomment in the returned 
-object when you do)*/
+const makeOptions = (method, addToken, body) => {
+  var opts = {
+    method: method,
+    headers: {
+      "Content-type": "application/json",
+      Accept: "application/json",
+    },
+  };
+  if (addToken && loggedIn()) {
+    opts.headers["Authorization"] = `Bearer ${getToken()}`;
+  }
+  if (body) {
+    opts.body = JSON.stringify(body);
+  }
+  return opts;
+};
 
 const login = (credentials) => {
   const options = makeOptions("POST", false, credentials);
@@ -46,27 +59,6 @@ const register = (form) => {
     return login({username: form.username, password: form.password})})
 }
 
-const fetchData = () => {
-  /*TODO */
-};
-
-const makeOptions = (method, addToken, body) => {
-  var opts = {
-    method: method,
-    headers: {
-      "Content-type": "application/json",
-      Accept: "application/json",
-    },
-  };
-  if (addToken && loggedIn()) {
-    opts.headers["Authorization"] = `Bearer ${getToken()}`;
-  }
-  if (body) {
-    opts.body = JSON.stringify(body);
-  }
-  return opts;
-};
-
 const loggedIn = () => {
     return !!getToken(); 
 }
@@ -74,6 +66,16 @@ const loggedIn = () => {
 const logout = () => {
   getToken();
   localStorage.removeItem(TOKEN_KEY);
+}
+
+const apiFetch = (endpoint, method = "GET", body = null, auth = true) => {
+  const options = makeOptions(method, auth, body);
+  return fetch(BASE_URL + endpoint, options)
+  .then(handleHttpErrors);
+};
+
+const getMyStats = () => {
+  return apiFetch("/users/me/stats");
 }
 
 const facade = {
@@ -84,7 +86,8 @@ const facade = {
   login,
   logout,
   register,
-  fetchData,
+  apiFetch,
+  getMyStats
 };
 
 export default facade;

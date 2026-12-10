@@ -1,0 +1,59 @@
+/* ==========================================================
+   ProfileStats: profile header + grid of stat tiles
+   ========================================================== */
+
+.profileStats {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-bg-frame) 45%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--color-surface) 12%, transparent);
+  text-align: left;
+}
+
+/* ===== Avatar + username ===== */
+.profileHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.profileHeader h2 {
+  margin: 0;
+  color: var(--color-surface);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;   /* very long usernames get "..." instead of breaking the layout */
+  white-space: nowrap;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-highlight);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-highlight) 45%, transparent);
+}
+
+/* ===== Grid of tiles ===== */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+@media (min-width: 420px) {
+  .statGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

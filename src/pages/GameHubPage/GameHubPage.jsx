@@ -4,6 +4,9 @@ import { Link, useNavigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
 import facade from "../../apiFacade";
 import styles from "./GameHubPage.module.css";
+import BackButton from "../../components/gamehub/BackButton/BackButton"
+import ModeBanner from "../../components/gamehub/ModeBanner/ModeBanner"
+import ProfileStats from "../../components/gamehub/ProfileStats/ProfileStats"
 
 const MODES = {
   classic: {
@@ -16,7 +19,7 @@ const MODES = {
     title: "MAYHEM",
     image: mayhemImg,
     description:
-      "Power-ups, good and evil AI, the base game is classic chess, but plays nothing like classic chess",
+      "Skill and luck both apply equally in the mayhem. Good luck.",
     available: false,
   },
 };
@@ -77,10 +80,12 @@ export default function GameHubPage() {
     <div className={styles.hub} >
         <BackButton />
 
-        <ModeBanner title={config.title} image={config.image} />
+        <ModeBanner title={config.title} image={config.image} >
+          <button className={styles.playButton} onClick={handlePlay} disabled={!config.available || starting}>{starting ? "Finding game..." : "Play"}</button>
+        </ModeBanner>
 
         <p className={styles.description}>{config.description}</p>
-        <button className={styles.playButton} onClick={handlePlay} disabled={!config.available || starting}>{starting ? "Finding game..." : "Play"}</button>
+        
         {error && <p className={styles.error} role="alert">{error}</p>}
         {!stats && !error && <p className={styles.loading}>Loading stats...</p>}
         {stats && <ProfileStats stats={stats} />}

@@ -5,8 +5,8 @@
 }
 
 .gameModeList {
-  height: 90%;
-  width: 90%;
+  height: 100%;
+  width: 100%;
   max-width: 270px;
   display: grid;
   grid-template-rows: repeat(3, 1fr);
@@ -28,7 +28,7 @@
 
 .title {
   position: absolute;
-  top: 0.9rem;
+  top: 1.6rem;
   left: 50%;
   transform: translateX(-50%);
   font-weight: bold;

@@ -1,0 +1,82 @@
+/* ==========================================================
+   ModeBanner: mode title above, image with the Play button on top
+   ========================================================== */
+
+.wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ===== Title above the image ===== */
+.bannerTitle {
+  margin: 0;
+  color: var(--color-surface);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-shadow:
+    0 1px 2px rgba(18, 13, 32, 0.8),
+    0 2px 12px rgba(18, 13, 32, 0.6);
+}
+
+/* ===== Image box ===== */
+.banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: var(--border-accent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-highlight) 35%, transparent);
+}
+
+/* The image fills the box and is cropped instead of stretched */
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 6s ease-out;
+}
+
+/* Slow zoom while hovering anywhere on the image (including the button) */
+.banner:hover img {
+  transform: scale(1.06);
+}
+
+/* Darken the image slightly so the button stands out */
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--color-bg-frame) 40%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg-frame) 15%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+/* The Play button (children), centered on the image */
+.content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner img {
+    transition: none;
+  }
+
+  .banner:hover img {
+    transform: none;
+  }
+}
