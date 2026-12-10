@@ -2,10 +2,20 @@ const BASE_URL = import.meta.env.VITE_API_URL;
 const LOGIN_ENDPOINT = "/auth/login";
 const REGISTER_ENDPOINT = "/auth/register";
 const TOKEN_KEY = "jwtToken";
+import tokenUtil from "./utils/tokenUtil";
+
+let onUnauthorized = null;
+
+const setOnUnauthorized = (fn) => {
+  onUnauthorized = fn;
+};
 
 function handleHttpErrors(response) {
   if (!response.ok) {
-    return Promise.reject({ status: response.status, fullError: response.json() });
+    return Promise.reject({
+      status: response.status,
+      fullError: response.json(),
+    });
   }
   return response.json();
 }
@@ -40,54 +50,76 @@ const makeOptions = (method, addToken, body) => {
 
 const login = (credentials) => {
   const options = makeOptions("POST", false, credentials);
-  return fetch(BASE_URL+LOGIN_ENDPOINT, options)
-  .then(handleHttpErrors)
-  .then((response) => {
-    const jwt = response.token;
-    if(!jwt){
+  return fetch(BASE_URL + LOGIN_ENDPOINT, options)
+    .then(handleHttpErrors)
+    .then((response) => {
+      const jwt = response.token;
+      if (!jwt) {
         throw new Error("Login response did not contain a JWT token");
-    }
-    setToken(jwt);
-  })
-}
+      }
+      setToken(jwt);
+    });
+};
 
 const register = (form) => {
   const options = makeOptions("POST", false, form);
-  return fetch(BASE_URL+REGISTER_ENDPOINT, options)
-  .then(handleHttpErrors)
-  .then(() => {
-    return login({username: form.username, password: form.password})})
-}
+  return fetch(BASE_URL + REGISTER_ENDPOINT, options)
+    .then(handleHttpErrors)
+    .then(() => {
+      return login({ username: form.username, password: form.password });
+    });
+};
 
 const loggedIn = () => {
-    return !!getToken(); 
-}
+  const token = getToken();
+  if (!token) {
+    return false;
+  }
+  if (tokenUtil.isTokenExpired(token)) {
+    logout();
+    return false;
+  }
+  return true;
+};
 
 const logout = () => {
   getToken();
   localStorage.removeItem(TOKEN_KEY);
-}
+};
+
+const getUser = () => {
+  return loggedIn() ? tokenUtil.getUserFromToken(getToken()) : null;
+};
 
 const apiFetch = (endpoint, method = "GET", body = null, auth = true) => {
   const options = makeOptions(method, auth, body);
-  return fetch(BASE_URL + endpoint, options)
-  .then(handleHttpErrors);
+  return fetch(BASE_URL + endpoint, options).then((response) => {
+    if (auth && response.status === 401) {
+      localStorage.removeItem(TOKEN_KEY);
+      if (onUnauthorized) {
+        onUnauthorized();
+      }
+    }
+    return handleHttpErrors(response);
+  });
 };
 
 const getMyStats = () => {
   return apiFetch("/users/me/stats");
-}
+};
 
 const facade = {
+  setOnUnauthorized,
   makeOptions,
   setToken,
   getToken,
   loggedIn,
   login,
   logout,
+  getUser,
   register,
   apiFetch,
-  getMyStats
+  getMyStats,
 };
 
 export default facade;
