@@ -1,15 +1,16 @@
-import FormField from "./FormField";
+import FormField from "../FormField/FormField";
 import { useState } from "react";
-import facade from "../apiFacade";
+import facade from "../../../apiFacade";
 import {
   validateUsername,
   validateFirstName,
   validateLastName,
   validateEmail,
   validatePassword,
-} from "../utils/validators";
-import { useAuth } from "../contexts/AuthProvider";
+} from "../../../utils/validators";
+
 import { useNavigate } from "react-router";
+import { useAuth } from "../../../contexts/AuthProvider/AuthProvider";
 
 export default function RegisterForm() {
   const init = {

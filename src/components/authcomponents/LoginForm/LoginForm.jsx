@@ -1,7 +1,8 @@
-import FormField from "./FormField";
+import FormField from "../FormField/FormField";
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { useAuth } from "../contexts/AuthProvider";
+import { useAuth } from "../../../contexts/AuthProvider/AuthProvider";
+
 
 export default function LoginForm() {
   const {login} = useAuth();

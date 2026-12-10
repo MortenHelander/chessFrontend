@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router";
-import { useAuth } from "../contexts/AuthProvider";
+import { useAuth } from "../AuthProvider/AuthProvider";
 
 export default function ProtectedRoute() {
   const { loggedIn } = useAuth();

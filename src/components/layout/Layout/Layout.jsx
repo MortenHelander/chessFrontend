@@ -1,9 +1,9 @@
-import '../styles/layout.css'
-import '../styles/animated-background.css'
+import './Layout.css'
+import '../AnimatedBackground/Animatedbackground.css'
 import logo from '/images/logo.svg'
 import { Outlet, Link } from 'react-router'
-import AnimatedBackground from './Animatedbackground'
-import HamburgerMenu from './HamburgerMenu'
+import AnimatedBackground from '../AnimatedBackground/Animatedbackground'
+import HamburgerMenu from '../HamburgerMenu/HamburgerMenu'
 
 export default function Layout(){
 

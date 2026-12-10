@@ -1,7 +1,8 @@
 import { NavLink } from "react-router";
-import LoginForm from "../components/LoginForm";
-import RegisterForm from "../components/RegisterForm";
-import '../styles/auth-page.css';
+
+import './AuthPage.css';
+import LoginForm from "../../components/authcomponents/LoginForm/LoginForm";
+import RegisterForm from "../../components/authcomponents/RegisterForm/RegisterForm";
 
 export default function AuthPage({ mode }) {
   const isRegister = mode === "register";

@@ -1,4 +1,4 @@
-import '../styles/landing-page.css'
+import './LandingPage.css'
 import {Link} from 'react-router';
 
 export default function LandingPage() {

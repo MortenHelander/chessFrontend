@@ -1,8 +1,8 @@
 import { Link } from "react-router";
-import styles from '../styles/frontpage.module.css'
-import mayhem from '/images/mayhem-image.svg'
-import classic from '/images/classic-image.svg'
-import puzzle from '/images/puzzle-image.svg'
+import styles from './FrontPage.module.css'
+import mayhem from '../../assets/images/mayhem-image.svg'
+import classic from '../../assets/images/classic-image.svg'
+import puzzle from '../../assets/images/puzzle-image.svg'
 
 export default function Frontpage(){
 

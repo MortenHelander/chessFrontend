@@ -1,9 +1,9 @@
-import mayhemImg from "/images/mayhem-image.svg";
-import classicImg from "/images/classic-image.svg";
+import mayhemImg from "../../assets/images/mayhem-image.svg";
+import classicImg from "../../assets/images/classic-image.svg";
 import { Link, useNavigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
-import facade from "../apiFacade";
-import styles from "../styles/hub-page.module.css";
+import facade from "../../apiFacade";
+import styles from "./GameHubPage.module.css";
 
 const MODES = {
   classic: {
@@ -31,7 +31,7 @@ export default function GameHubPage() {
   const [starting, setStarting] = useState(false);
 
   useEffect(() => {
-    if (!config) {
+    if (!MODES[mode]) {
       return;
     }
 
@@ -54,15 +54,15 @@ export default function GameHubPage() {
     return (
       <div className={styles.hub}>
         <p>That game doesn't exist</p>
-        <Link to="/"></Link>
+        <Link to="/">Back to the frontpage</Link>
       </div>
     );
   }
 
   function handlePlay() {
     setStarting(true);
-    facade.startGame()
-      .then((game) => navigate("/game" + game.id))
+    facade.startGame(mode)
+      .then((game) => navigate("/game/" + game.id))
       .catch((err) => {
         if (err.status) {
           err.fullError.then((e) => setError(e.message));

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router";
 import Hamburger from 'hamburger-react';
-import { useAuth } from "../contexts/AuthProvider";
+import { useAuth } from "../../../contexts/AuthProvider/AuthProvider";
+
 
 export default function HamburgerMenu(){
     const { logout, loggedIn } = useAuth();
