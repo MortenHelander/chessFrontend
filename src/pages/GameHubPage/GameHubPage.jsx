@@ -46,7 +46,7 @@ export default function GameHubPage() {
       .then((data) => setStats(data))
       .catch((err) => {
         if (err.status) {
-          err.fullError.then((e) => setError(e.message));
+          setError(err.message)
         } else {
           setError("Could not reach the server");
         }
@@ -68,7 +68,7 @@ export default function GameHubPage() {
       .then((game) => navigate("/game/" + game.id))
       .catch((err) => {
         if (err.status) {
-          err.fullError.then((e) => setError(e.message));
+          setError(err.message)
         } else {
           setError("Could not reach the server");
         }

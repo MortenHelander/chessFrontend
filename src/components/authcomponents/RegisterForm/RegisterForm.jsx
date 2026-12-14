@@ -61,7 +61,7 @@ export default function RegisterForm() {
       })
       .catch((err) => {
         if (err.status) {
-          err.fullError.then((e) => setServerError(e.error));
+          setServerError(err.message)
         } else {
           setServerError("Could not reach the server");
         }

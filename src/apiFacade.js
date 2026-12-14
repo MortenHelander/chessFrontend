@@ -11,13 +11,21 @@ const setOnUnauthorized = (fn) => {
 };
 
 function handleHttpErrors(response) {
-  if (!response.ok) {
-    return Promise.reject({
-      status: response.status,
-      fullError: response.json(),
-    });
+  if (response.ok) {
+    if (response.status === 204) {
+      return null;
+    }
+    return response.json();
   }
-  return response.json();
+  return response
+    .json()
+    .catch(() => ({})) //if body isn't JSON use empty object, to prevent crash
+    .then((body) =>
+      Promise.reject({
+        status: response.status,
+        message: body.error ?? "Something went wrong (" + response.status + ")",
+      }),
+    );
 }
 
 function setToken(jwt) {
