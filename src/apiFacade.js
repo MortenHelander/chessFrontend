@@ -133,6 +133,18 @@ const getGameSocketUrl = (id) => {
   return wsBase + "/games/" + id + "/ws?token=" + getToken();
 }
 
+const joinQueue = (gameMode) => {
+  return apiFetch("/matchmaking", "POST", { gameMode });
+}
+
+const getQueueStatus = () => {
+  return apiFetch("/matchmaking");
+}
+
+const leaveQueue = () => {
+  return apiFetch("/matchmaking", "DELETE");
+}
+
 const facade = {
   setOnUnauthorized,
   makeOptions,
@@ -148,7 +160,10 @@ const facade = {
   getGame,
   makeMove,
   resign,
-  getGameSocketUrl
+  getGameSocketUrl,
+  joinQueue,
+  getQueueStatus,
+  leaveQueue
 };
 
 export default facade;

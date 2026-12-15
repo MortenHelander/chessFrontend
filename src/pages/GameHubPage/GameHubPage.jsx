@@ -14,13 +14,15 @@ const MODES = {
     image: classicImg,
     description: "Pure unaltered classic chess",
     available: true,
+    apiMode: "CLASSIC"
   },
   mayhem: {
-    title: "FUN",
+    title: "MAYHEM",
     image: mayhemImg,
     description:
       "Skill and luck both apply equally in the mayhem. Good luck.",
     available: false,
+    apiMode: "FUN"
   },
 };
 
@@ -31,7 +33,7 @@ export default function GameHubPage() {
 
   const [stats, setStats] = useState(null);
   const [error, setError] = useState("");
-  const [phase, setPhase] = useState("idle"); //idle, searching, joining
+  const [phase, setPhase] = useState("idle"); //idle, joining, searching
 
   useEffect(() => {
     if (!MODES[mode]) {
@@ -92,24 +94,18 @@ export default function GameHubPage() {
     facade.joinQueue(config.apiMode)
     .then((res) => {
       if(res.status === "MATCHED"){
-        navigate("/game/" + res.id);
+        navigate("/game/" + res.gameId);
       }else{
         setPhase("searching");
       }
     }).catch((err) => {
-      setError("Could not reach the server");
-      setPhase("idle");
-    })
-    facade.startGame(mode)
-      .then((game) => navigate("/game/" + game.id))
-      .catch((err) => {
-        if (err.status) {
+      if (err.status) {
           setError(err.message)
         } else {
           setError("Could not reach the server");
         }
-      })
-      .finally(() => setStarting(false));
+      setPhase("idle");
+    })
   }
 
   return (
@@ -117,7 +113,15 @@ export default function GameHubPage() {
         <BackButton />
 
         <ModeBanner title={config.title} image={config.image} >
-          <button className={styles.playButton} onClick={handlePlay} disabled={!config.available || starting}>{starting ? "Finding game..." : "Play"}</button>
+          {phase === "searching" ? (
+          <>
+          <p className={styles.searchingText}>Finding opponent...</p>
+             <button className={styles.cancelButton} onClick={() => setPhase("idle")}>Cancel</button>
+             </>) 
+             : (<button className={styles.playButton} onClick={handlePlay} disabled={!config.available || phase === "joining"}>
+              {phase === "joining" ? "Joining..." : "Play"}
+             </button>)}
+             
         </ModeBanner>
 
         <p className={styles.description}>{config.description}</p>
