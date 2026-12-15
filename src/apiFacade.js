@@ -116,6 +116,23 @@ const getMyStats = () => {
   return apiFetch("/users/me/stats");
 };
 
+const getGame = (id) => {
+  return apiFetch("/games/" + id);
+}
+
+const makeMove = (id, move) => {
+  return apiFetch("/games/" + id + "/moves", "POST", move);
+}
+
+const resign = (id) => {
+  return apiFetch("/games/" + id +"/resign", "POST");
+}
+
+const getGameSocketUrl = (id) => {
+  const wsBase = BASE_URL.replace("http", "ws");
+  return wsBase + "/games/" + id + "/ws?token=" + getToken();
+}
+
 const facade = {
   setOnUnauthorized,
   makeOptions,
@@ -128,6 +145,10 @@ const facade = {
   register,
   apiFetch,
   getMyStats,
+  getGame,
+  makeMove,
+  resign,
+  getGameSocketUrl
 };
 
 export default facade;

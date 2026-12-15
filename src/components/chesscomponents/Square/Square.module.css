@@ -1,0 +1,108 @@
+/* ==========================================================
+   Square: one board square (a <button>)
+   ========================================================== */
+
+.square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;                  /* lets grid cells shrink on small screens */
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.light {
+  background: var(--color-board-light);
+}
+
+.dark {
+  background: var(--color-board-dark);
+}
+
+/* ===== Piece image ===== */
+.piece {
+  width: 88%;
+  height: 88%;
+  pointer-events: none;          /* clicks go to the button, not the image */
+  transition: transform var(--transition-fast);
+}
+
+.square:hover .piece {
+  transform: scale(1.06);
+}
+
+/* ===== States ===== */
+
+/* Last move: both the from- and to-square get a tint */
+.lastMove {
+  box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--color-theme-main-element) 35%, transparent);
+}
+
+/* Selected piece: a stronger tint + cyan ring */
+.selected {
+  box-shadow:
+    inset 0 0 0 100vmax color-mix(in srgb, var(--color-highlight) 40%, transparent),
+    inset 0 0 0 3px var(--color-highlight);
+}
+
+/* Legal move to an empty square: a dot in the middle */
+.legal::after {
+  content: "";
+  position: absolute;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-bg-frame) 35%, transparent);
+  pointer-events: none;
+}
+
+/* Legal capture: a ring around the enemy piece */
+.capture::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border: 5px solid color-mix(in srgb, var(--color-bg-frame) 35%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Keyboard focus: visible ring inside the square */
+.square:focus-visible {
+  outline: 3px solid var(--color-highlight);
+  outline-offset: -3px;
+  z-index: 1;
+}
+
+/* ===== Coordinates (on the edge squares) ===== */
+.rankLabel,
+.fileLabel {
+  position: absolute;
+  font-size: clamp(0.55rem, 1.8vw, 0.8rem);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.rankLabel {
+  top: 4%;
+  left: 5%;
+}
+
+.fileLabel {
+  bottom: 4%;
+  right: 6%;
+}
+
+/* Label color = the opposite square color, so it's always readable */
+.light .rankLabel,
+.light .fileLabel {
+  color: var(--color-board-dark);
+}
+
+.dark .rankLabel,
+.dark .fileLabel {
+  color: var(--color-board-light);
+}

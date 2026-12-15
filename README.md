@@ -1,5 +1,7 @@
 # React + Vite
 
+Chess pieces by Kadagaden, from (https://github.com/Kadagaden/chess-pieces?tab=readme-ov-file), licensed under CC BY 4.0. Colors modified.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

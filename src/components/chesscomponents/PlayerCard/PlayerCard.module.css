@@ -1,0 +1,79 @@
+/* ==========================================================
+   PlayerCard: avatar, username and color above/below the board
+   ========================================================== */
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* The player whose turn it is gets the cyan glow */
+.active {
+  border-color: var(--color-highlight);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-highlight) 50%, transparent);
+}
+
+/* Your own card: avatar on the right, like the Figma design */
+.mirrored {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-highlight);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;              /* lets long usernames shrink and get "..." */
+  display: flex;
+  flex-direction: column;
+}
+
+.username {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.details {
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  font-size: var(--font-size-sm);
+}
+
+/* Small circle showing which color the player has */
+.colorDot {
+  flex-shrink: 0;
+  width: 0.9rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--color-text);
+  border-radius: 50%;
+}
+
+.white {
+  background: #ffffff;
+}
+
+.black {
+  background: #1a1a1a;
+}
+
+/* Placeholder when there's no player (e.g. spectating a half-loaded game) */
+.empty {
+  justify-content: center;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  font-style: italic;
+}

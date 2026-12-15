@@ -71,10 +71,11 @@
 }
 
 .layout-main {
+  --main-pad-x: var(--space-md);
   position: relative;
   z-index: 1;
   height: 100%;
-  padding: var(--space-lg) var(--space-md);
+  padding: var(--space-lg) var(--main-pad-x);
   display: flex;
   flex-direction: column;
   align-items: center;

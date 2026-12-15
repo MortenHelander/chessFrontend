@@ -1,0 +1,18 @@
+/* ==========================================================
+   Board: 8x8 grid that holds the 64 Square components
+   ========================================================== */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: min(100%, 36rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 2px solid var(--color-highlight);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--color-highlight) 35%, transparent);
+  user-select: none;
+  touch-action: manipulation;
+}
