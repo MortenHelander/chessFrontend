@@ -16,7 +16,7 @@ const MODES = {
     available: true,
   },
   mayhem: {
-    title: "MAYHEM",
+    title: "FUN",
     image: mayhemImg,
     description:
       "Skill and luck both apply equally in the mayhem. Good luck.",
@@ -31,7 +31,7 @@ export default function GameHubPage() {
 
   const [stats, setStats] = useState(null);
   const [error, setError] = useState("");
-  const [starting, setStarting] = useState(false);
+  const [phase, setPhase] = useState("idle"); //idle, searching, joining
 
   useEffect(() => {
     if (!MODES[mode]) {
@@ -53,6 +53,30 @@ export default function GameHubPage() {
       });
   }, [mode]);
 
+  useEffect(() => {
+    if(phase !== "searching"){
+      return;
+    }
+
+    const timer = setInterval(() => {
+      facade.getQueueStatus()
+      .then((res) => {
+        if(res.status === "MATCHED"){
+          navigate("/game/" + res.gameId);
+        }
+        if(res.status === "NONE"){
+          setPhase("idle");
+        }
+      })
+      .catch(() => {}) //one failed poll, try again next time
+  
+    }, 2000)
+    return () => {
+      clearInterval(timer);
+      facade.leaveQueue().catch(() => {})
+    }
+  }, [phase, navigate]);
+
   if (!config) {
     return (
       <div className={styles.hub}>
@@ -63,7 +87,19 @@ export default function GameHubPage() {
   }
 
   function handlePlay() {
-    setStarting(true);
+    setPhase("joining");
+    setError("");
+    facade.joinQueue(config.apiMode)
+    .then((res) => {
+      if(res.status === "MATCHED"){
+        navigate("/game/" + res.id);
+      }else{
+        setPhase("searching");
+      }
+    }).catch((err) => {
+      setError("Could not reach the server");
+      setPhase("idle");
+    })
     facade.startGame(mode)
       .then((game) => navigate("/game/" + game.id))
       .catch((err) => {
