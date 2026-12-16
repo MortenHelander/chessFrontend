@@ -145,6 +145,14 @@ const leaveQueue = () => {
   return apiFetch("/matchmaking", "DELETE");
 }
 
+const getMyPuzzleStats = () => {
+  return apiFetch("/puzzles/stats");
+}
+
+const getDailyPuzzle = () => {
+  return apiFetch("/puzzles/daily");
+}
+
 const facade = {
   setOnUnauthorized,
   makeOptions,
@@ -163,7 +171,9 @@ const facade = {
   getGameSocketUrl,
   joinQueue,
   getQueueStatus,
-  leaveQueue
+  leaveQueue,
+  getMyPuzzleStats,
+  getDailyPuzzle
 };
 
 export default facade;
