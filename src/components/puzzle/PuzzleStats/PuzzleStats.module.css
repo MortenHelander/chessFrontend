@@ -1,0 +1,10 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+/* The first tile (solve rate) spans the whole row */
+.grid > :first-child {
+  grid-column: 1 / -1;
+}

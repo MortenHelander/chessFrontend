@@ -17,7 +17,7 @@ export default function Frontpage(){
                 <img src={classic}></img>
                 <span className={`${styles.title} ${styles.classic}`}>CLASSIC</span>
                 </Link>
-            <Link to="/puzzles/daily" className={styles.gameModeCard}>
+            <Link to="/puzzles" className={styles.gameModeCard}>
                 <img src={puzzle}></img>
                 <span className={`${styles.title} ${styles.puzzle}`}>DAILY PUZZLE</span>
                 </Link>

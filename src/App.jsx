@@ -6,7 +6,7 @@ import Frontpage from "./pages/FrontPage/Frontpage";
 import GameHubPage from "./pages/GameHubPage/GameHubPage";
 import { useAuth } from "./contexts/AuthProvider/AuthProvider";
 import ProtectedRoute from "./contexts/ProtectedRoute/ProtectedRoute";
-import DailyPuzzlePage from "./pages/DailyPuzzlePage/DailyPuzzlePage";
+import PuzzleHubPage from "./pages/DailyPuzzlePage/PuzzleHubPage";
 import BoardTestPageWhite from "./pages/BoardTestPage/BoardTestPageWhite";
 import GamePage from "./pages/GamePage/GamePage";
 
@@ -27,7 +27,7 @@ function App() {
 
         <Route element={<ProtectedRoute />}>
         <Route path="/hub/:mode" element={<GameHubPage />}/>
-        <Route path="/puzzles/daily" element={<DailyPuzzlePage />} />
+        <Route path="/puzzles" element={<PuzzleHubPage />} />
         <Route path="/game/:id" element={<GamePage />} />
         </Route>
 
