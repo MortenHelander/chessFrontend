@@ -1,5 +1,5 @@
 import './Layout.css'
-import '../AnimatedBackground/Animatedbackground.css'
+import "../AnimatedBackground/AnimatedBackground.css";
 import logo from '/images/logo.svg'
 import { Outlet, Link } from 'react-router'
 import AnimatedBackground from '../AnimatedBackground/Animatedbackground'
