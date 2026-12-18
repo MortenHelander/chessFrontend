@@ -6,9 +6,10 @@ import Frontpage from "./pages/FrontPage/Frontpage";
 import GameHubPage from "./pages/GameHubPage/GameHubPage";
 import { useAuth } from "./contexts/AuthProvider/AuthProvider";
 import ProtectedRoute from "./contexts/ProtectedRoute/ProtectedRoute";
-import PuzzleHubPage from "./pages/DailyPuzzlePage/PuzzleHubPage";
+import PuzzleHubPage from "./pages/PuzzleHubPage/PuzzleHubPage";
 import BoardTestPageWhite from "./pages/BoardTestPage/BoardTestPageWhite";
 import GamePage from "./pages/GamePage/GamePage";
+import DailyPuzzlePage from "./pages/DailyPuzzlePage/DailyPuzzlePage";
 
 function App() {
   const {loggedIn} = useAuth();
@@ -29,6 +30,7 @@ function App() {
         <Route path="/hub/:mode" element={<GameHubPage />}/>
         <Route path="/puzzles" element={<PuzzleHubPage />} />
         <Route path="/game/:id" element={<GamePage />} />
+        <Route path="/puzzle/daily" element={<DailyPuzzlePage />} />
         </Route>
 
         </Route>

@@ -6,6 +6,7 @@ import ModeBanner from "../../components/gamehub/ModeBanner/ModeBanner";
 import puzzleImg from "../../assets/images/puzzle-image.svg";
 import PuzzleStats from "../../components/puzzle/PuzzleStats/PuzzleStats";
 import { useAuth } from "../../contexts/AuthProvider/AuthProvider";
+import BackButton from "../../components/gamehub/BackButton/BackButton";
 
 export default function PuzzleHubPage() {
   const { user } = useAuth();
@@ -53,6 +54,7 @@ export default function PuzzleHubPage() {
 
   return (
     <div className={styles.hub}>
+      <BackButton />
         <ModeBanner title="DAILY PUZZLE" image={puzzleImg}> 
             {puzzleError ? <p className={styles.error}>{puzzleError}</p> : 
             <button className={styles.playButton} disabled={!puzzle} onClick={ () => navigate("/puzzle/daily")}>{!puzzle ? "Loading" : buttonText}</button>}

@@ -1,0 +1,59 @@
+/* ==========================================================
+   DailyPuzzlePage: page-specific parts
+   (the page layout and board wrapper come from GamePage.module.css)
+   ========================================================== */
+
+/* Back button + instruction, stacked and centered above the board */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.info {
+  margin: 0;
+  color: var(--color-surface);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(18, 13, 32, 0.8);
+}
+
+/* "3 moves left" and "7 tries left" side by side as two pills */
+.puzzleBar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.chip {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-bg-frame) 65%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-surface) 15%, transparent);
+  color: var(--color-surface);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+/* Feedback after a move: green-ish cyan for correct, red for wrong */
+.feedback {
+  margin: 0;
+  min-height: 1.5em;            /* reserves the space, so nothing jumps when text appears */
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(18, 13, 32, 0.8);
+}
+
+.correct {
+  color: var(--color-highlight);
+}
+
+.wrong {
+  color: var(--color-error);
+}
