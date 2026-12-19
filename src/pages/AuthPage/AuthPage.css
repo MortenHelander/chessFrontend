@@ -65,6 +65,16 @@
   gap: var(--space-md);
 }
 
+.info {
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-highlight) 18%, transparent);
+  color: var(--color-surface);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
 /* ===== One field: label + input + errors ===== */
 .form-field {
   display: flex;

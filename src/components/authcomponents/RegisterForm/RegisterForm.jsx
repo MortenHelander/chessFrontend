@@ -1,6 +1,6 @@
 import FormField from "../FormField/FormField";
 import { useState } from "react";
-import facade from "../../../apiFacade";
+import { useForm } from "../../../utils/useForm";
 import {
   validateUsername,
   validateFirstName,
@@ -13,17 +13,8 @@ import { useNavigate } from "react-router";
 import { useAuth } from "../../../contexts/AuthProvider/AuthProvider";
 
 export default function RegisterForm() {
-  const init = {
-    username: "",
-    firstName: "",
-    lastName: "",
-    email: "",
-    password: "",
-    passwordCheck: "",
-  };
   const { register } = useAuth();
-  const [form, setForm] = useState(init);
-  const [errors, setErrors] = useState({});
+  const { form, errors, setErrors, handleChange } = useForm({ username: "", firstName: "", lastName: "", email: "", password: "", passwordCheck: ""})
   const navigate = useNavigate();
   const [serverError, setServerError] = useState("");
 
@@ -60,20 +51,14 @@ export default function RegisterForm() {
         navigate("/");
       })
       .catch((err) => {
-        if (err.status) {
-          setServerError(err.message)
+        if (err.status === 409) {
+          setErrors({ username: [err.message] })
+        } else if(err.status) {
+          setServerError(err.message);
         } else {
           setServerError("Could not reach the server");
         }
       });
-  };
-
-  const onChange = (event) => {
-    const name = event.target.name;
-    setForm((prev) => ({ ...prev, [name]: event.target.value }));
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined })); //sets the current state to undefined to remove the error as the user is editing
-    }
   };
 
   return (
@@ -82,7 +67,7 @@ export default function RegisterForm() {
         name="username"
         label="Username"
         type="text"
-        onChange={onChange}
+        onChange={handleChange}
         value={form.username}
         error={errors.username}
       />
@@ -90,7 +75,7 @@ export default function RegisterForm() {
         name="firstName"
         label="First Name"
         type="text"
-        onChange={onChange}
+        onChange={handleChange}
         value={form.firstName}
         error={errors.firstName}
       />
@@ -98,7 +83,7 @@ export default function RegisterForm() {
         name="lastName"
         label="Last Name"
         type="text"
-        onChange={onChange}
+        onChange={handleChange}
         value={form.lastName}
         error={errors.lastName}
       />
@@ -106,7 +91,7 @@ export default function RegisterForm() {
         name="email"
         label="Email"
         type="text"
-        onChange={onChange}
+        onChange={handleChange}
         value={form.email}
         error={errors.email}
       />
@@ -114,7 +99,7 @@ export default function RegisterForm() {
         name="password"
         label="Password"
         type="password"
-        onChange={onChange}
+        onChange={handleChange}
         value={form.password}
         error={errors.password}
       />
@@ -123,9 +108,9 @@ export default function RegisterForm() {
         label="Repeat Password"
         type="password"
         value={form.passwordCheck}
-        onChange={onChange}
+        onChange={handleChange}
       />
-      {serverError && <p className="form-field-error">{serverError}</p>}
+      {serverError && <p className="form-error" role="alert">{serverError}</p>}
       <button type="submit">Register</button>
     </form>
   );
