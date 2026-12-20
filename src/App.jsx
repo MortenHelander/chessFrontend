@@ -11,6 +11,7 @@ import BoardTestPageWhite from "./pages/BoardTestPage/BoardTestPageWhite";
 import GamePage from "./pages/GamePage/GamePage";
 import DailyPuzzlePage from "./pages/DailyPuzzlePage/DailyPuzzlePage";
 import ProfilePage from "./pages/ProfilePage/ProfilePage";
+import AboutPage from "./pages/AboutPage/AboutPage";
 
 function App() {
   const {loggedIn} = useAuth();
@@ -26,6 +27,7 @@ function App() {
         <Route path="/register" element={<AuthPage mode={"register"} />}/>
         <Route path="/board-test-white" element={<BoardTestPageWhite />} />
         <Route path="/board-test-black" element={<BoardTestPageWhite />} />
+        <Route path="/about" element={<AboutPage />} />
 
         <Route element={<ProtectedRoute />}>
         <Route path="/hub/:mode" element={<GameHubPage />}/>
