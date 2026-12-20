@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { useAuth } from "../../contexts/AuthProvider/AuthProvider";
 import facade from "../../apiFacade";
 import FormField from "../../components/authcomponents/FormField/FormField";
-import { useNavigate } from "react-router";
 import { useForm } from "../../utils/useForm";
 import {
   validateUsername,
@@ -10,148 +10,247 @@ import {
   validateLastName,
   validateEmail,
 } from "../../utils/validators";
+import styles from "./ProfilePage.module.css";
+
+// The fields shown on the page, in order. Used for both the view and the edit form.
+const FIELDS = [
+  { name: "username", label: "Username", type: "text", autoComplete: "username" },
+  { name: "firstName", label: "First name", type: "text", autoComplete: "given-name" },
+  { name: "lastName", label: "Last name", type: "text", autoComplete: "family-name" },
+  { name: "email", label: "Email", type: "email", autoComplete: "email" },
+];
+
+const EMPTY_FORM = { username: "", firstName: "", lastName: "", email: "" };
+
+// Picks the editable fields out of the profile. ?? "" keeps inputs controlled if a value is null.
+function toForm(profile) {
+  return {
+    username: profile.username ?? "",
+    firstName: profile.firstName ?? "",
+    lastName: profile.lastName ?? "",
+    email: profile.email ?? "",
+  };
+}
+
+// Server errors have a status. Anything else is a network problem or a bug: log it so it's never hidden.
+function errorMessage(err) {
+  if (err?.status) {
+    return err.message;
+  }
+  console.error(err);
+  return "Something went wrong. Check your connection and try again.";
+}
+
+function validate(values) {
+  const errors = {};
+  const addIfAny = (key, messages) => {
+    if (messages.length > 0) {
+      errors[key] = messages;
+    }
+  };
+  addIfAny("username", validateUsername(values.username));
+  addIfAny("firstName", validateFirstName(values.firstName));
+  addIfAny("lastName", validateLastName(values.lastName));
+  addIfAny("email", validateEmail(values.email));
+  return errors;
+}
 
 export default function ProfilePage() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [profile, setProfile] = useState(null);
-  const { form, errors, setErrors, handleChange, reset } = useForm({ username: "", firstName: "", lastName: "", email: ""});
+  const { form, errors, setErrors, handleChange, reset } = useForm(EMPTY_FORM);
+
+  const [profile, setProfile] = useState(null); // what is saved on the server
+  const [loadError, setLoadError] = useState("");
+  const [editing, setEditing] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [serverError, setServerError] = useState("");
   const [success, setSuccess] = useState("");
-  const [saving, setSaving] = useState(false);
+
+  const userId = user?.id;
+
+  const loadProfile = useCallback(() => {
+    if (!userId) {
+      setLoadError("Your session is missing user information. Please log in again.");
+      return;
+    }
+    setLoadError("");
+    facade
+      .fetchUser(userId)
+      .then(setProfile)
+      .catch((err) => setLoadError(errorMessage(err)));
+  }, [userId]);
 
   useEffect(() => {
-    facade
-      .getUser(user.id)
-      .then((data) => {
-        setProfile(data);
-        reset(toForm(data));
-      })
-      .catch((err) => {
-        if (err.status) {
-          setServerError(err.message);
-        } else {
-          setServerError("Could not reach the server");
-        }
-      });
-  }, [user.id, reset]);
+    loadProfile();
+  }, [loadProfile]);
 
-  function validate(form) {
-      const e = {};
-  
-      addIfAny("username", validateUsername(form.username));
-      addIfAny("firstName", validateFirstName(form.firstName));
-      addIfAny("lastName", validateLastName(form.lastName));
-      addIfAny("email", validateEmail(form.email));
-  
-      function addIfAny(key, messages) {
-        if (messages.length > 0) {
-          e[key] = messages;
-        }
-      }
-      return e;
-    }
+  // ---------- loading / error ----------
+  if (loadError) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.card}>
+          <p className={styles.error} role="alert">{loadError}</p>
+          <button type="button" className={styles.primaryButton} onClick={loadProfile}>
+            Try again
+          </button>
+        </div>
+      </div>
+    );
+  }
 
-  const handleSubmit = (event) => {
+  if (!profile) {
+    return <p className={styles.loading}>Loading profile...</p>;
+  }
+
+  // ---------- derived values ----------
+  const saved = toForm(profile);
+  const changed = FIELDS.some((field) => form[field.name].trim() !== saved[field.name]);
+
+  // ---------- handlers ----------
+  const startEditing = () => {
+    reset(saved);
     setServerError("");
     setSuccess("");
+    setEditing(true);
+  };
+
+  const cancelEditing = () => {
+    reset(saved);
+    setServerError("");
+    setEditing(false);
+  };
+
+  const onFieldChange = (event) => {
+    setServerError("");
+    handleChange(event);
+  };
+
+  const handleSubmit = (event) => {
     event.preventDefault();
-    const foundErrors = validate(form);
+    if (saving) {
+      return;
+    }
+    setServerError("");
+    setSuccess("");
+
+    const values = {
+      username: form.username.trim(),
+      firstName: form.firstName.trim(),
+      lastName: form.lastName.trim(),
+      email: form.email.trim(),
+    };
+
+    const foundErrors = validate(values);
     setErrors(foundErrors);
     if (Object.keys(foundErrors).length > 0) {
       return;
     }
+
+    const usernameChanged = values.username !== profile.username;
+
     setSaving(true);
     facade
-      .updateUser(user.id, form)
-      .then((updated) => {
-        setProfile(updated);
-        if (form.username !== profile.username) {
+      .updateUser(userId, values)
+      .then(() => {
+        // The token is tied to the username, so a new username means a new login
+        if (usernameChanged) {
           logout();
           navigate("/login", {
             state: {
-              message:
-                "Username changed. Please log in with your new username.",
+              message: "Username changed. Please log in with your new username.",
+              username: values.username,
             },
           });
           return;
         }
+        // The backend saved exactly these values, so update the local copy with them
+        setProfile((prev) => ({ ...prev, ...values }));
+        setEditing(false);
         setSuccess("Profile updated");
       })
       .catch((err) => {
-        if (err.status === 409) {
+        if (err?.status === 409) {
           setErrors({ username: [err.message] });
-        } else if(err.status){
-            setServerError(err.message);
         } else {
-          setServerError("Could not reach the server");
+          setServerError(errorMessage(err));
         }
       })
       .finally(() => setSaving(false));
   };
 
-  if (!profile) {
-    return serverError ? (
-      <p className="form-error" role="alert">
-        {serverError}
-      </p>
-    ) : (
-      <p className="loading">Loading profile...</p>
-    );
-  }
+  const initial = (profile.username?.[0] ?? "?").toUpperCase();
 
-  const changed =
-    (form.username !== profile.username ||
-      form.email !== profile.email ||
-      form.firstName !== profile.firstName ||
-      form.lastName !== profile.lastName);
-
+  // ---------- render ----------
   return (
-    <div className="auth-page-container glass-panel">
-      <h1>Your profile</h1>
-      <div className="auth-form">
-      <form onSubmit={handleSubmit}>
-        <FormField
-          name="username"
-          label="Username"
-          type="text"
-          onChange={handleChange}
-          value={form.username}
-          error={errors.username}
-        />
-        <p className="field-hint">Changing your username requires you to login again</p>
-        <FormField
-          name="firstName"
-          label="First Name"
-          type="text"
-          onChange={handleChange}
-          value={form.firstName}
-          error={errors.firstName}
-        />
-        <FormField
-          name="lastName"
-          label="Last Name"
-          type="text"
-          onChange={handleChange}
-          value={form.lastName}
-          error={errors.lastName}
-        />
-        <FormField
-          name="email"
-          label="Email"
-          type="text"
-          onChange={handleChange}
-          value={form.email}
-          error={errors.email}
-        />
-        {serverError && <p className="form-error" role="alert">{serverError}</p>}
-        {success && <p className="form-success" role="status">{success}</p>}
-        <button type="submit" disabled={!changed || saving}>{saving ? "Saving..." : "Save changes"}</button>
-        {changed && <button className="cancel-button" type="button" onClick={() => reset(toForm(profile))}>Cancel</button>}
-      </form>
+    <div className={styles.page}>
+      <div className={styles.card}>
+        <header className={styles.header}>
+          <span className={styles.avatar} aria-hidden="true">{initial}</span>
+          <div className={styles.headerText}>
+            <h1 className={styles.title}>{editing ? "Edit profile" : "Your profile"}</h1>
+            <p className={styles.subtitle}>{profile.username}</p>
+          </div>
+        </header>
+
+        {!editing ? (
+          <>
+            <dl className={styles.details}>
+              {FIELDS.map((field) => (
+                <div key={field.name} className={styles.detailRow}>
+                  <dt>{field.label}</dt>
+                  <dd>{profile[field.name] || "–"}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {success && <p className={styles.success} role="status">{success}</p>}
+
+            <button type="button" className={styles.primaryButton} onClick={startEditing}>
+              Edit profile
+            </button>
+          </>
+        ) : (
+          <form className={styles.form} onSubmit={handleSubmit} noValidate>
+            {FIELDS.map((field) => (
+              <div key={field.name}>
+                <FormField
+                  name={field.name}
+                  label={field.label}
+                  type={field.type}
+                  autoComplete={field.autoComplete}
+                  value={form[field.name]}
+                  onChange={onFieldChange}
+                  error={errors[field.name]}
+                />
+                {field.name === "username" && (
+                  <p className={styles.hint}>Changing your username will log you out.</p>
+                )}
+              </div>
+            ))}
+
+            {serverError && <p className={styles.error} role="alert">{serverError}</p>}
+
+            <div className={styles.actions}>
+              <button
+                type="submit"
+                className={styles.primaryButton}
+                disabled={!changed || saving}
+              >
+                {saving ? "Saving..." : "Save changes"}
+              </button>
+              <button
+                type="button"
+                className={styles.secondaryButton}
+                onClick={cancelEditing}
+                disabled={saving}
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        )}
       </div>
     </div>
   );
 }
-
-const toForm = (p) => ({ username: p.username ?? "", firstName: p.firstName ?? "", lastName: p.lastName ?? "", email: p.email ?? ""}); //guarded against null

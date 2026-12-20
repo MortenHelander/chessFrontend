@@ -1,0 +1,240 @@
+/* ==========================================================
+   ProfilePage
+   ========================================================== */
+
+.page {
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+  min-height: 100%;              /* fill the scrollable area of .layout-main */
+  display: flex;
+  flex-direction: column;
+}
+
+.card {
+  flex: 1;                       /* stretch to the full height of .page */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-xl) var(--space-lg);
+  border: var(--border-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-highlight) 30%, transparent);
+}
+
+/* ===== Header: avatar initial + title ===== */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-theme-main-element);
+  color: var(--color-surface);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-theme-main-element) 45%, transparent);
+}
+
+.headerText {
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== View mode: label / value rows ===== */
+.details {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+
+.detailRow:last-child {
+  border-bottom: none;
+}
+
+.detailRow dt {
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.detailRow dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;   /* long emails wrap instead of overflowing */
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ===== Edit mode ===== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Field styling for FormField inside this page (works even without AuthPage.css loaded) */
+.form :global(.form-field) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.form :global(.form-field) label {
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.form :global(.form-field) input {
+  width: 100%;
+  padding: var(--space-xs) 0;
+  border: none;
+  border-bottom: 2px solid var(--color-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+}
+
+.form :global(.form-field) input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--color-theme-main-element);
+  box-shadow: 0 2px 0 0 var(--color-theme-main-element);
+}
+
+.form :global(.form-field):has(:global(.form-field-errors)) input {
+  border-bottom-color: var(--color-error);
+}
+
+.form :global(.form-field-errors) {
+  margin: 4px 0 0;
+  padding-left: 1.1rem;
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  line-height: 1.3;
+}
+
+.hint {
+  margin: 4px 0 0;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  font-size: var(--font-size-sm);
+}
+
+/* ===== Buttons ===== */
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.primaryButton,
+.secondaryButton {
+  min-width: 12rem;
+  padding: var(--space-sm) var(--space-xl);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.primaryButton {
+  align-self: center;
+  border: none;
+  background: var(--color-theme-main-element);
+  color: var(--color-surface);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-theme-main-element) 45%, transparent);
+}
+
+.secondaryButton {
+  border: 2px solid var(--color-text);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.primaryButton:hover:not(:disabled),
+.secondaryButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ===== Messages ===== */
+.error {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-error) 10%, transparent);
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.success {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-highlight) 18%, transparent);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.loading {
+  margin: var(--space-xl) 0;
+  color: var(--color-text-inverse);
+  text-align: center;
+}
+
+/* View mode: push the Edit button to the bottom of the card */
+.card > .primaryButton {
+  margin-top: auto;
+}
+
+/* Edit mode: let the form fill the card and push the buttons down */
+.form {
+  flex: 1;
+}
+
+.actions {
+  margin-top: auto;
+}

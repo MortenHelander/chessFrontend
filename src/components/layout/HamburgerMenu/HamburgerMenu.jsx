@@ -39,6 +39,10 @@ export default function HamburgerMenu(){
             </div>
             <nav className={menuClass} >
                 {menuLink("/", "Frontpage")}
+                {menuLink("/hub/mayhem", "Mayhem")}
+                {menuLink("/hub/classic", "Classic")}
+                {menuLink("/puzzles", "Daily Puzzle")}
+                {menuLink("/profile", "My profile")}
                 {loggedIn ? <button onClick={closeMenuAndLogout}>Logout</button> : menuLink("/login", "Login")}
             </nav>
         </div>

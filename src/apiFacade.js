@@ -157,6 +157,14 @@ const playPuzzleMove = (move) => {
   return apiFetch("/puzzles/daily/moves", "POST", move);
 }
 
+const fetchUser = (id) => {
+  return apiFetch("/users/" + id);
+}
+
+const updateUser = (id, data) => {
+  return apiFetch("/users/" + id, "PUT", data);
+}
+
 const facade = {
   setOnUnauthorized,
   makeOptions,
@@ -178,7 +186,9 @@ const facade = {
   leaveQueue,
   getMyPuzzleStats,
   getDailyPuzzle,
-  playPuzzleMove
+  playPuzzleMove,
+  fetchUser,
+  updateUser
 };
 
 export default facade;
