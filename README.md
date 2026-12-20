@@ -4,6 +4,8 @@
 
 The name is a wordplay on *chaos* and *chess*: the long-term idea is a "Mayhem" mode where power-ups shake up classic chess. For now, Chaoss focuses on a solid classic chess experience.
 
+An "exam" branch has been created and left untouched to represent a image of how far in the process the project reached at the time of hand in the 21th of December 2026.
+
 Chess pieces by Kadagaden, from (https://github.com/Kadagaden/chess-pieces?tab=readme-ov-file), licensed under CC BY 4.0. Colors modified.
 
 - **Live site:** https://chaoss.mortenhelander.dk
