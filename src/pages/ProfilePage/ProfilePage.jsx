@@ -3,29 +3,29 @@ import { useAuth } from "../../contexts/AuthProvider/AuthProvider";
 import facade from "../../apiFacade";
 import FormField from "../../components/authcomponents/FormField/FormField";
 import { useNavigate } from "react-router";
-import { onChange } from "../../utils/useForm";
+import { useForm } from "../../utils/useForm";
+import {
+  validateUsername,
+  validateFirstName,
+  validateLastName,
+  validateEmail,
+} from "../../utils/validators";
 
 export default function ProfilePage() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [profile, setProfile] = useState(null);
-  const [form, setForm] = useState(null);
-  const [errors, setErrors] = useState({});
+  const { form, errors, setErrors, handleChange, reset } = useForm({ username: "", firstName: "", lastName: "", email: ""});
   const [serverError, setServerError] = useState("");
   const [success, setSuccess] = useState("");
-  const [saving, setSaving] = useState();
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     facade
       .getUser(user.id)
       .then((data) => {
         setProfile(data);
-        setForm({
-          username: data.username,
-          email: data.email,
-          firstName: data.username,
-          lastName: data.lastName,
-        });
+        reset(toForm(data));
       })
       .catch((err) => {
         if (err.status) {
@@ -34,16 +34,27 @@ export default function ProfilePage() {
           setServerError("Could not reach the server");
         }
       });
-  }, [user.id]);
+  }, [user.id, reset]);
 
-  const changed =
-    form &&
-    (form.username !== profile.username ||
-      form.email !== form.email ||
-      profile.firstName !== form.firstName ||
-      profile.lastName !== form.lastName);
+  function validate(form) {
+      const e = {};
+  
+      addIfAny("username", validateUsername(form.username));
+      addIfAny("firstName", validateFirstName(form.firstName));
+      addIfAny("lastName", validateLastName(form.lastName));
+      addIfAny("email", validateEmail(form.email));
+  
+      function addIfAny(key, messages) {
+        if (messages.length > 0) {
+          e[key] = messages;
+        }
+      }
+      return e;
+    }
 
   const handleSubmit = (event) => {
+    setServerError("");
+    setSuccess("");
     event.preventDefault();
     const foundErrors = validate(form);
     setErrors(foundErrors);
@@ -55,9 +66,8 @@ export default function ProfilePage() {
       .updateUser(user.id, form)
       .then((updated) => {
         setProfile(updated);
-        setSuccess("Profile updated");
         if (form.username !== profile.username) {
-          facade.logout();
+          logout();
           navigate("/login", {
             state: {
               message:
@@ -66,20 +76,23 @@ export default function ProfilePage() {
           });
           return;
         }
+        setSuccess("Profile updated");
       })
       .catch((err) => {
-        if (err.code === 409) {
+        if (err.status === 409) {
           setErrors({ username: [err.message] });
+        } else if(err.status){
+            setServerError(err.message);
         } else {
-          setServerError(err.message);
+          setServerError("Could not reach the server");
         }
       })
       .finally(() => setSaving(false));
   };
 
-  if (!form) {
+  if (!profile) {
     return serverError ? (
-      <p className="error" role="alert">
+      <p className="form-error" role="alert">
         {serverError}
       </p>
     ) : (
@@ -87,15 +100,22 @@ export default function ProfilePage() {
     );
   }
 
+  const changed =
+    (form.username !== profile.username ||
+      form.email !== profile.email ||
+      form.firstName !== profile.firstName ||
+      form.lastName !== profile.lastName);
+
   return (
     <div className="auth-page-container glass-panel">
       <h1>Your profile</h1>
-      <form className="auth-form" onSubmit={handleSubmit}>
+      <div className="auth-form">
+      <form onSubmit={handleSubmit}>
         <FormField
           name="username"
           label="Username"
           type="text"
-          onChange={onChange}
+          onChange={handleChange}
           value={form.username}
           error={errors.username}
         />
@@ -104,7 +124,7 @@ export default function ProfilePage() {
           name="firstName"
           label="First Name"
           type="text"
-          onChange={onChange}
+          onChange={handleChange}
           value={form.firstName}
           error={errors.firstName}
         />
@@ -112,7 +132,7 @@ export default function ProfilePage() {
           name="lastName"
           label="Last Name"
           type="text"
-          onChange={onChange}
+          onChange={handleChange}
           value={form.lastName}
           error={errors.lastName}
         />
@@ -120,11 +140,18 @@ export default function ProfilePage() {
           name="email"
           label="Email"
           type="text"
-          onChange={onChange}
+          onChange={handleChange}
           value={form.email}
           error={errors.email}
         />
+        {serverError && <p className="form-error" role="alert">{serverError}</p>}
+        {success && <p className="form-success" role="status">{success}</p>}
+        <button type="submit" disabled={!changed || saving}>{saving ? "Saving..." : "Save changes"}</button>
+        {changed && <button className="cancel-button" type="button" onClick={() => reset(toForm(profile))}>Cancel</button>}
       </form>
+      </div>
     </div>
   );
 }
+
+const toForm = (p) => ({ username: p.username ?? "", firstName: p.firstName ?? "", lastName: p.lastName ?? "", email: p.email ?? ""}); //guarded against null

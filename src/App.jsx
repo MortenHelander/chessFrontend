@@ -10,6 +10,7 @@ import PuzzleHubPage from "./pages/PuzzleHubPage/PuzzleHubPage";
 import BoardTestPageWhite from "./pages/BoardTestPage/BoardTestPageWhite";
 import GamePage from "./pages/GamePage/GamePage";
 import DailyPuzzlePage from "./pages/DailyPuzzlePage/DailyPuzzlePage";
+import ProfilePage from "./pages/ProfilePage/ProfilePage";
 
 function App() {
   const {loggedIn} = useAuth();
@@ -31,6 +32,7 @@ function App() {
         <Route path="/puzzles" element={<PuzzleHubPage />} />
         <Route path="/game/:id" element={<GamePage />} />
         <Route path="/puzzle/daily" element={<DailyPuzzlePage />} />
+        <Route path="/profile" element={<ProfilePage />} />
         </Route>
 
         </Route>
